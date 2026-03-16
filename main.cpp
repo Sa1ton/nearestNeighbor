@@ -45,18 +45,29 @@ int main(){
     return 0; 
 }
 
-double distance(vector<double>& a, vector<double>& b, int features){
+double distance(vector<double>& a, vector<double>& b, vector<int>& featuresubset){
     double sum=0; 
-    for(int i=0; i<features; i++){
-        double difference= a[i]-b[i]; 
+    for(int f:featuresubset){ 
+        double difference= a[f]-b[f]; 
         sum+= difference *difference; 
     }
     return sqrt(sum); 
 }
 
-double nnaccuracy(vector<vector<double>>& features,){
+double nnaccuracy(vector<vector<double>>& features, vector<double>& label, vector<int>& featureSubset){
     int correct=0; 
     for (int i=0; i<features.size(); i++){
-        double bestdistance= distance(features[i], features[i+1], )
+        double shortestDistance=1e18; 
+        int bestLabel=0; // label between 1 and 2 so 0 is safe
+        for (int j=0; j<features.size(); j++){
+            if(i==j) continue; //do not compare the same features
+            double dist= distance(features[i], features[j], featureSubset); 
+            if(dist<shortestDistance){
+                shortestDistance=dist; 
+                bestLabel=label[j]; 
+            }
+        }
+        if (bestLabel==label[i]) correct++; 
     }
+    return (double)correct/(features.size())*100.0; 
 }
