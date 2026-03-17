@@ -1,0 +1,25 @@
+# Compiled binaries
+*.exe
+*.o
+*.obj
+
+# IDE and editor files
+.vscode/
+.vs/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Object files
+*.ko
+*.so
+
+# Executable files
+a.exe
+main.exe
+
+# Temporary files
+*.tmp
